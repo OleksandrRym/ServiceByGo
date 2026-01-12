@@ -11,6 +11,7 @@ import (
 
 type Service interface {
 	GetDaysBefore() int64
+	AskQuestions() (string, error)
 }
 type Endpoint struct {
 	s Service
@@ -31,5 +32,14 @@ func (e *Endpoint) Status(ctx echo.Context) error {
 	if err != nil {
 		log.Fatal("GG")
 	}
+	return err
+}
+
+func (e *Endpoint) Ask(ctx echo.Context) error {
+	s, err := e.s.AskQuestions()
+	if err != nil {
+		log.Fatal("GG")
+	}
+	ctx.String(http.StatusOK, s)
 	return err
 }

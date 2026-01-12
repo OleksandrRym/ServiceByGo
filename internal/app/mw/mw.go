@@ -5,11 +5,15 @@ import (
 	"github.com/labstack/gommon/log"
 )
 
+const (
+	ADMIN_ROLE = "admin"
+)
+
 func RoleChecker(next echo.HandlerFunc) echo.HandlerFunc {
 	return func(ctx echo.Context) error {
 		val := ctx.Request().Header.Get("Role")
-		if val == "admin" {
-			log.Info("red button user detected")
+		if val == ADMIN_ROLE {
+			log.Info("make details about llm")
 		}
 
 		err := next(ctx)

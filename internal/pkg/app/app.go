@@ -14,6 +14,7 @@ import (
 const (
 	GET_TIME_PORT = 8080
 	GET_TIME_PATH = "/time"
+	GET_ASK_PATH  = "/ask"
 )
 
 type App struct {
@@ -31,6 +32,7 @@ func New() (*App, error) {
 
 	a.echo.Use(mw.RoleChecker)
 	a.echo.GET(GET_TIME_PATH, a.e.Status)
+	a.echo.GET(GET_ASK_PATH, a.e.Ask)
 
 	return a, nil
 }
