@@ -6,6 +6,7 @@ import (
 )
 
 func main() {
+
 	a, err := app.New()
 	if err != nil {
 		fmt.Print("Error init")

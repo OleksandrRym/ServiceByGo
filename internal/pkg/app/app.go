@@ -20,11 +20,11 @@ const (
 type App struct {
 	e    *endpoint.Endpoint
 	s    *service.Service
+	d    *service.Database
 	echo *echo.Echo
 }
 
 func New() (*App, error) {
-
 	a := &App{}
 	a.s = service.New()
 	a.e = endpoint.New(a.s)
