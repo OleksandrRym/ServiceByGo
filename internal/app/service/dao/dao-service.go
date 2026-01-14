@@ -1,22 +1,17 @@
-package service
+package dao
 
 import (
 	"context"
-	"fmt"
 	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/labstack/gommon/log"
 )
 
-type Database struct {
+type DatabaseServiceImpl struct {
 }
 
-func (d *Database) New() *Database {
-	return &Database{}
-}
-
-func (d *Database) GetTime() {
+func (d *DatabaseServiceImpl) GetTime() (error, time.Time) {
 
 	dsn := "postgres://rimaroleksandr@localhost:5432/postgres?sslmode=disable"
 
@@ -36,6 +31,5 @@ func (d *Database) GetTime() {
 	if err != nil {
 		log.Fatal(err)
 	}
-
-	fmt.Println("Connected! Time:", now)
+	return err, now
 }

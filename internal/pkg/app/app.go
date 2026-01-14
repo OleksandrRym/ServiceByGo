@@ -3,7 +3,9 @@ package app
 import (
 	"awesomeProject3/internal/app/endpoint"
 	"awesomeProject3/internal/app/mw"
-	"awesomeProject3/internal/app/service"
+	"awesomeProject3/internal/app/service/computed"
+	"awesomeProject3/internal/app/service/dao"
+	"awesomeProject3/internal/app/service/llm"
 	"fmt"
 	"strconv"
 
@@ -15,26 +17,36 @@ const (
 	GET_TIME_PORT = 8080
 	GET_TIME_PATH = "/time"
 	GET_ASK_PATH  = "/ask"
+	GET_DB_PATH   = "/db"
 )
 
 type App struct {
 	e    *endpoint.Endpoint
-	s    *service.Service
-	d    *service.Database
 	echo *echo.Echo
 }
 
 func New() (*App, error) {
-	a := &App{}
-	a.s = service.New()
-	a.e = endpoint.New(a.s)
-	a.echo = echo.New()
-
+	cp := &computed.ComputedServiceImpl{}
+	db := &dao.DatabaseServiceImpl{}
+	lm := &llm.OllamaServiceImpl{}
+	a := &App{
+		e: &endpoint.Endpoint{
+			Llm: lm,
+			Db:  db,
+			Cp:  cp,
+		},
+		echo: echo.New(),
+	}
 	a.echo.Use(mw.RoleChecker)
-	a.echo.GET(GET_TIME_PATH, a.e.Status)
-	a.echo.GET(GET_ASK_PATH, a.e.Ask)
+	a.registerRoutes()
 
 	return a, nil
+}
+
+func (a *App) registerRoutes() {
+	a.echo.GET(GET_TIME_PATH, a.e.Status)
+	a.echo.GET(GET_ASK_PATH, a.e.Ask)
+	a.echo.GET(GET_DB_PATH, a.e.GoToDb)
 }
 
 func (a *App) Run() error {
